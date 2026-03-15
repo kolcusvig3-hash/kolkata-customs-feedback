@@ -77,9 +77,9 @@ export default function FeedbackWall() {
 
   const f = feedback[currentIndex]
 
-  return (
+return (
     <div style={{
-      padding: "20px", 
+      padding: "10px", 
       display: "flex", 
       flexDirection: "column", 
       alignItems: "center", 
@@ -87,42 +87,74 @@ export default function FeedbackWall() {
       minHeight: "100vh",
       backgroundColor: "#001f3f", 
       color: "white",
-      fontFamily: "sans-serif"
+      fontFamily: "sans-serif",
+      overflow: "hidden" // Prevents body scroll on TV/Mobile
     }}>
       <div style={{
-        width: "90%",
-        maxWidth: "1000px",
+        width: "95%",
+        maxWidth: "1100px",
         backgroundColor: "rgba(255, 255, 255, 0.1)",
-        padding: "60px",
+        padding: "clamp(20px, 5vw, 60px)", // Dynamic padding
         borderRadius: "30px",
         border: "2px solid #0074D9",
         textAlign: "center",
-        boxShadow: "0 20px 50px rgba(0,0,0,0.5)"
+        boxShadow: "0 20px 50px rgba(0,0,0,0.5)",
+        wordWrap: "break-word", // Ensures text stays inside
+        overflowWrap: "break-word"
       }}>
-        <h3 style={{color: "#7FDBFF", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "2px"}}>
+        <h3 style={{
+          color: "#7FDBFF", 
+          marginBottom: "15px", 
+          textTransform: "uppercase", 
+          letterSpacing: "2px",
+          fontSize: "clamp(1rem, 2vw, 1.5rem)" // Responsive subtitle
+        }}>
             {f.type} Passenger Feedback
         </h3>
-        <h1 style={{fontSize: "4.5rem", margin: "10px 0", fontWeight: "800"}}>{f.name}</h1>
+        
+        <h1 style={{
+          fontSize: "clamp(2.5rem, 8vw, 5rem)", // Responsive Name
+          margin: "10px 0", 
+          fontWeight: "800",
+          lineHeight: "1.1"
+        }}>
+          {f.name}
+        </h1>
         
         <p style={{
-          fontSize: "2.8rem", 
+          fontSize: "clamp(1.5rem, 5vw, 3rem)", // Responsive Comment
           lineHeight: "1.4", 
-          margin: "40px 0", 
-          minHeight: "180px", 
+          margin: "30px 0", 
+          minHeight: "120px", 
           fontStyle: "italic",
           color: "#dddddd"
         }}>
           "{f.comment}"
         </p>
 
-        <div style={{fontSize: "2.5rem"}}>
-            {renderStars(f.rating)} <span style={{opacity: 0.7, fontSize: "1.5rem"}}>({f.rating}/5)</span>
+        <div style={{fontSize: "clamp(1.5rem, 4vw, 2.5rem)"}}>
+            {renderStars(f.rating)} 
+            <span style={{opacity: 0.7, fontSize: "clamp(1rem, 2vw, 1.5rem)", marginLeft: "10px"}}>
+              ({f.rating}/5)
+            </span>
         </div>
       </div>
 
-      <div style={{marginTop: "40px", fontSize: "1.5rem", opacity: 0.6}}>
+      <div style={{marginTop: "30px", fontSize: "clamp(0.8rem, 2vw, 1.2rem)", opacity: 0.6}}>
         Displaying Approved Comment {currentIndex + 1} of {feedback.length}
       </div>
+      
+      <footer style={{
+        position: "fixed",
+        bottom: "10px",
+        width: "100%",
+        textAlign: "center",
+        fontSize: "clamp(0.6rem, 1.5vw, 0.9rem)",
+        opacity: 0.5,
+        color: "#ccc"
+      }}>
+        Developed by - Shri Debjit Chakraborty, Preventive Officer
+      </footer>
     </div>
   )
 }

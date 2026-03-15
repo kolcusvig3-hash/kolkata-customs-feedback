@@ -81,6 +81,9 @@ Submit Feedback
 
 </div>
 
+<footer className="py-4 text-center text-slate-400 text-[10px] md:text-sm z-10">
+        Developed by - Shri Debjit Chakraborty, Preventive Officer
+</footer>
 </div>
 
 )
