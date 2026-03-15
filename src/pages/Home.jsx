@@ -21,35 +21,34 @@ function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 relative overflow-hidden flex flex-col">
+    <div className="min-h-screen bg-slate-50 relative flex flex-col">
       <Header />
 
-      {/* Transparent CBIC Background Logo - Opacity increased to 10%  */}
+      {/* FIXED CBIC LOGO: uses 'fixed' and 'h-screen' to span the entire background */}
       <div 
-        className="absolute inset-0 z-0 opacity-10 pointer-events-none flex items-center justify-center"
-        style={{ marginTop: '80px' }}
+        className="fixed inset-0 z-0 opacity-10 pointer-events-none flex items-center justify-center"
       >
-        <img src={CBICLogo} alt="CBIC Background" className="w-1/2 object-contain" />
+        <img src={CBICLogo} alt="CBIC Background" className="w-[80%] md:w-1/2 object-contain" />
       </div>
 
-      <main className="flex-grow flex flex-col items-center justify-evenly py-10 z-10">
+      <main className="flex-grow flex flex-col items-center justify-start md:justify-evenly py-6 md:py-10 z-10 px-4">
         
-        {/* Row of Portraits  */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 px-4 w-full max-w-6xl">
+        {/* Row of Portraits: Grid optimized for 2x2 on mobile */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 w-full max-w-6xl mb-8">
           {officials.map((person, index) => (
-            <div key={index} className="flex flex-col items-center text-center space-y-3">
-              <div className="w-32 h-40 md:w-40 md:h-52 overflow-hidden rounded-lg shadow-lg border-2 border-white bg-white">
+            <div key={index} className="flex flex-col items-center text-center space-y-2">
+              <div className="w-28 h-36 md:w-40 md:h-52 overflow-hidden rounded-lg shadow-lg border-2 border-white bg-white">
                 <img 
                   src={person.img} 
                   alt={person.name} 
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div>
-                <p className="font-bold text-slate-800 text-sm md:text-base leading-tight">
+              <div className="min-h-[3rem]">
+                <p className="font-bold text-slate-800 text-xs md:text-base leading-tight">
                   {person.name}
                 </p>
-                <p className="text-slate-600 text-xs md:text-sm">
+                <p className="text-slate-600 text-[10px] md:text-sm">
                   {person.title}
                 </p>
               </div>
@@ -58,34 +57,35 @@ function Home() {
         </div>
 
         {/* Feedback Section */}
-        <div className="text-center space-y-12">
-          <h2 className="text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight uppercase">
+        <div className="text-center w-full space-y-8 md:space-y-12">
+          <h2 className="text-3xl md:text-6xl font-extrabold text-slate-900 tracking-tight uppercase">
             Passenger Feedback
           </h2>
 
-          <div className="flex flex-col md:flex-row justify-center gap-8 px-6">
-            {/* Arrival Button - Light Green Gradient  */}
+          {/* BUTTONS: Changed to 'flex-row' for mobile and reduced width/height for small screens */}
+          <div className="flex flex-row justify-center items-center gap-3 md:gap-8 w-full">
+            {/* Arrival Button */}
             <button
               onClick={() => navigate("/arrival")}
-              className="group flex flex-col items-center justify-center bg-gradient-to-br from-green-400 to-green-600 hover:from-green-500 hover:to-green-700 text-white w-64 h-64 rounded-2xl shadow-xl transition-all transform hover:scale-105 active:scale-95 p-6"
+              className="group flex flex-col items-center justify-center bg-gradient-to-br from-green-400 to-green-600 text-white w-[45%] aspect-square md:w-64 md:h-64 rounded-xl md:rounded-2xl shadow-lg md:shadow-xl transition-all transform active:scale-95 p-3 md:p-6"
             >
-              <img src={ArrivalImg} alt="Arrival Logo" className="w-24 h-24 mb-4 object-contain" />
-              <span className="text-2xl font-bold">Arriving<br/>Passenger</span>
+              <img src={ArrivalImg} alt="Arrival Logo" className="w-12 h-12 md:w-24 md:h-24 mb-2 md:mb-4 object-contain" />
+              <span className="text-sm md:text-2xl font-bold leading-tight">Arriving<br/>Passenger</span>
             </button>
 
-            {/* Departure Button - Light Orange Gradient  */}
+            {/* Departure Button */}
             <button
               onClick={() => navigate("/departure")}
-              className="group flex flex-col items-center justify-center bg-gradient-to-br from-orange-300 to-orange-500 hover:from-orange-400 hover:to-orange-600 text-white w-64 h-64 rounded-2xl shadow-xl transition-all transform hover:scale-105 active:scale-95 p-6"
+              className="group flex flex-col items-center justify-center bg-gradient-to-br from-orange-300 to-orange-500 text-white w-[45%] aspect-square md:w-64 md:h-64 rounded-xl md:rounded-2xl shadow-lg md:shadow-xl transition-all transform active:scale-95 p-3 md:p-6"
             >
-              <img src={DepartureImg} alt="Departure Logo" className="w-24 h-24 mb-4 object-contain" />
-              <span className="text-2xl font-bold">Departing<br/>Passenger</span>
+              <img src={DepartureImg} alt="Departure Logo" className="w-12 h-12 md:w-24 md:h-24 mb-2 md:mb-4 object-contain" />
+              <span className="text-sm md:text-2xl font-bold leading-tight">Departing<br/>Passenger</span>
             </button>
           </div>
         </div>
       </main>
 
-      <footer className="py-6 text-center text-slate-400 text-sm">
+      <footer className="py-4 text-center text-slate-400 text-[10px] md:text-sm z-10">
         Developed by - Shri Debjit Chakraborty, Preventive Officer
       </footer>
     </div>
